@@ -1,0 +1,187 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="welcome-section">
+      <h1>Witaj w WorkWell! 👋</h1>
+      <p>Twój panel do śledzenia dobrostanu w pracy</p>
+    </div>
+
+    <div class="quick-actions">
+      <button mat-raised-button color="primary" routerLink="/habits">
+        <mat-icon>add</mat-icon>
+        Dodaj nawyk
+      </button>
+    </div>
+  </header>
+
+  <!-- Overview Stats -->
+  <section class="overview-section">
+    <div class="stats-grid">
+      <div class="stat-card habits-card">
+        <div class="stat-header">
+          <mat-icon>assignment</mat-icon>
+          <span>Nawyki</span>
+        </div>
+        <div class="stat-content">
+          <div class="main-stat">
+            <span class="stat-number">{{ habitStats().completedToday }}</span>
+            <span class="stat-total">/ {{ habitStats().totalHabits }}</span>
+          </div>
+          <div class="stat-subtitle">wykonano dziś</div>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              [style.width.%]="habitStats().completionRate"
+            ></div>
+          </div>
+        </div>
+        <button mat-button routerLink="/habits" class="view-more-btn">
+          Więcej <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+      <div class="stat-card mood-card">
+        <div class="stat-header">
+          <mat-icon>sentiment_satisfied</mat-icon>
+          <span>Nastrój</span>
+        </div>
+        <div class="stat-content">
+          <div class="main-stat">
+            <span class="stat-number">{{
+              moodStats().averageMood.toFixed(1)
+            }}</span>
+            <span class="stat-total">/ 5.0</span>
+          </div>
+          <div class="stat-subtitle">średnia tygodniowa</div>
+          <div class="trend-indicator" [class]="getMoodTrendClass()">
+            <mat-icon>{{ getMoodTrendIcon() }}</mat-icon>
+            {{ getMoodTrendLabel() }}
+          </div>
+        </div>
+        <button mat-button routerLink="/mood" class="view-more-btn">
+          Więcej <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+      <div class="stat-card streak-card">
+        <div class="stat-header">
+          <mat-icon>local_fire_department</mat-icon>
+          <span>Seria</span>
+        </div>
+        <div class="stat-content">
+          <div class="main-stat">
+            <span class="stat-number">{{ habitStats().currentStreak }}</span>
+            <span class="stat-unit">dni</span>
+          </div>
+          <div class="stat-subtitle">aktualna seria</div>
+          <div class="streak-visual">
+            <span
+              *ngFor="let day of getStreakDays()"
+              class="streak-day"
+              [class.completed]="day.completed"
+            >
+              🔥
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card wellness-card">
+        <div class="stat-header">
+          <mat-icon>spa</mat-icon>
+          <span>Wellness Score</span>
+        </div>
+        <div class="stat-content">
+          <div class="main-stat">
+            <span class="stat-number">{{ getWellnessScore() }}</span>
+            <span class="stat-total">/ 100</span>
+          </div>
+          <div class="stat-subtitle">wynik ogólny</div>
+          <div class="wellness-breakdown">
+            <small>Nawyki: {{ habitStats().completionRate }}%</small>
+            <small
+              >Nastrój: {{ Math.round(moodStats().averageMood * 20) }}%</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activity -->
+  <section class="activity-section">
+    <h2>Ostatnia aktywność</h2>
+
+    <div class="activity-grid">
+      <!-- Today's Habits -->
+      <mat-card class="activity-card">
+        <mat-card-header>
+          <mat-card-title>Dzisiejsze nawyki</mat-card-title>
+          <mat-card-subtitle
+            >{{ getCompletedHabitsToday() }} z
+            {{ getTotalHabits() }} wykonanych</mat-card-subtitle
+          >
+        </mat-card-header>
+        <mat-card-content>
+          <div class="habits-preview">
+            <div
+              *ngFor="let habit of getTopHabits()"
+              class="habit-item"
+              [class.completed]="habit.completed"
+            >
+              <mat-icon [style.color]="habit.color">{{ habit.icon }}</mat-icon>
+              <span class="habit-name">{{ habit.name }}</span>
+              <mat-icon class="status-icon">
+                {{
+                  habit.completed ? "check_circle" : "radio_button_unchecked"
+                }}
+              </mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button routerLink="/habits">Wszystkie nawyki</button>
+        </mat-card-actions>
+      </mat-card>
+
+      <!-- Mood Trend -->
+      <mat-card class="activity-card">
+        <mat-card-header>
+          <mat-card-title>Nastrój w tym tygodniu</mat-card-title>
+          <mat-card-subtitle>Twoja dynamika emocjonalna</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="mood-trend">
+            <div *ngFor="let entry of getRecentMoodEntries()" class="mood-day">
+              <div class="day-label">{{ formatMoodDate(entry.date) }}</div>
+              <div
+                class="mood-indicator"
+                [style.background-color]="getMoodColor(entry.mood)"
+              >
+                {{ getMoodEmoji(entry.mood) }}
+              </div>
+              <div class="mood-value">{{ entry.mood }}</div>
+            </div>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button routerLink="/mood">Szczegółowa historia</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Motivational Section -->
+  <section class="motivation-section">
+    <mat-card class="motivation-card">
+      <mat-card-content>
+        <div class="motivation-content">
+          <div class="motivation-icon">🎯</div>
+          <div class="motivation-text">
+            <h3>{{ getMotivationalMessage() }}</h3>
+            <p>{{ getMotivationalSubtitle() }}</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div>

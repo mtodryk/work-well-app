@@ -1,0 +1,94 @@
+<div class="mood-container">
+  <header class="mood-header">
+    <h1>Monitor nastroju</h1>
+    <p>Śledź swój stan emocjonalny, aby lepiej zrozumieć siebie</p>
+  </header>
+
+  <!-- Stats Cards -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <span class="stat-value">{{
+            moodStats().averageMood.toFixed(1)
+          }}</span>
+          <span class="stat-label">Średni nastrój</span>
+        </div>
+      </div>
+
+      <div class="stat-card" [class]="getTrendClass()">
+        <div class="stat-icon">{{ getTrendIcon() }}</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ getTrendLabel() }}</span>
+          <span class="stat-label">Tendencja</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ moodStats().totalEntries }}</span>
+          <span class="stat-label">Wszystkich wpisów</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">{{ getBestDayIcon() }}</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ getBestDayLabel() }}</span>
+          <span class="stat-label">Najlepszy dzień</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mood Selector -->
+  <section class="mood-selection-section">
+    <app-mood-selector
+      [selectedMood]="selectedMood()"
+      (moodSelected)="onMoodSelected($event)"
+    >
+    </app-mood-selector>
+  </section>
+
+  <!-- Mood Note -->
+  <section class="mood-note-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Notatka dnia</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="noteForm" (ngSubmit)="saveMoodNote()">
+          <mat-form-field class="full-width" appearance="outline">
+            <mat-label>Twoje przemyślenia...</mat-label>
+            <textarea
+              matInput
+              formControlName="note"
+              rows="4"
+              placeholder="Opisz, co się dziś wydarzyło i jakie wydarzenia wpłynęły na twój nastrój"
+            >
+            </textarea>
+          </mat-form-field>
+
+          <div class="note-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="isSubmittingNote()"
+            >
+              {{ isSubmittingNote() ? "Zapisywanie..." : "Zapisz notatkę" }}
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Mood History -->
+  <section class="mood-history-section">
+    <app-mood-history [entries]="moodEntries()"></app-mood-history>
+  </section>
+</div>

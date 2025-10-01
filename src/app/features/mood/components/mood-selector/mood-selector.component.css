@@ -1,0 +1,84 @@
+.mood-selector-card {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.mood-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mood-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  background: #fafafa;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 120px;
+}
+
+.mood-button:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mood-button.selected {
+  background: white;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.mood-icon {
+  margin-bottom: 8px;
+}
+
+.mood-icon mat-icon {
+  font-size: 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.mood-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.mood-description {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: center;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .mood-options {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mood-button {
+    flex-direction: row;
+    text-align: left;
+    min-height: auto;
+  }
+
+  .mood-icon {
+    margin-right: 16px;
+    margin-bottom: 0;
+  }
+
+  .mood-icon mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}

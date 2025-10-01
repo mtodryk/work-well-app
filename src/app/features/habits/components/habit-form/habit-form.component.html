@@ -1,0 +1,90 @@
+<mat-card class="habit-form-card">
+  <mat-card-header>
+    <mat-card-title>
+      {{ isEditing ? "Edytuj nawyk" : "Nowy nawyk" }}
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="habitForm" (ngSubmit)="submitForm()" class="habit-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nazwa nawyku</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          placeholder="Na przykład: Wypij szklankę wody"
+          maxlength="50"
+        />
+        <mat-error *ngIf="habitForm.get('name')?.hasError('required')">
+          Nazwa jest wymagana
+        </mat-error>
+        <mat-error *ngIf="habitForm.get('name')?.hasError('minlength')">
+          Minimum 3 znaki
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Opis</mat-label>
+        <textarea
+          matInput
+          formControlName="description"
+          placeholder="Krótki opis celu lub korzyści"
+          rows="3"
+          maxlength="200"
+        >
+        </textarea>
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Kategoria</mat-label>
+          <mat-select formControlName="category">
+            <mat-option
+              *ngFor="let category of categories"
+              [value]="category.value"
+            >
+              <mat-icon>{{ category.icon }}</mat-icon>
+              {{ category.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ikona</mat-label>
+          <mat-select formControlName="icon">
+            <mat-option *ngFor="let icon of icons" [value]="icon.value">
+              <mat-icon>{{ icon.value }}</mat-icon>
+              {{ icon.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="color-picker">
+        <label>Kolor:</label>
+        <div class="color-options">
+          <button
+            *ngFor="let color of colors"
+            type="button"
+            class="color-button"
+            [style.background-color]="color"
+            [class.selected]="habitForm.get('color')?.value === color"
+            (click)="selectColor(color)"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-button type="button" (click)="onCancel.emit()">Anuluj</button>
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="habitForm.invalid || isSubmitting"
+      (click)="submitForm()"
+    >
+      {{ isSubmitting ? "Zapisywanie..." : isEditing ? "Zapisz" : "Utwórz" }}
+    </button>
+  </mat-card-actions>
+</mat-card>

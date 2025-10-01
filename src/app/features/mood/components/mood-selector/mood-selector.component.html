@@ -1,0 +1,26 @@
+<mat-card class="mood-selector-card">
+  <mat-card-header>
+    <mat-card-title>Jaki jest twój nastrój dzisiaj?</mat-card-title>
+    <mat-card-subtitle>Wybierz najbardziej pasującą opcję</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="mood-options">
+      <button
+        *ngFor="let option of moodOptions"
+        class="mood-button"
+        [class.selected]="selectedMood === option.value"
+        [style.border-color]="
+          selectedMood === option.value ? option.color : 'transparent'
+        "
+        (click)="selectMood(option.value)"
+      >
+        <div class="mood-icon" [style.color]="option.color">
+          <mat-icon>{{ option.icon }}</mat-icon>
+        </div>
+        <span class="mood-label">{{ option.label }}</span>
+        <small class="mood-description">{{ option.description }}</small>
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

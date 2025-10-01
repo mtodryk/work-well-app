@@ -1,0 +1,21 @@
+<div
+  class="notifications-container"
+  *ngIf="notificationService.currentNotifications().length"
+>
+  <div
+    *ngFor="let notification of notificationService.currentNotifications()"
+    class="notification"
+    [class]="notification.type"
+  >
+    <div class="notification-content">
+      <h4>{{ notification.title }}</h4>
+      <p *ngIf="notification.message">{{ notification.message }}</p>
+    </div>
+    <button
+      class="close-button"
+      (click)="notificationService.remove(notification.id)"
+    >
+      ×
+    </button>
+  </div>
+</div>

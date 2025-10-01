@@ -1,0 +1,31 @@
+<mat-card class="mood-history-card">
+  <mat-card-header>
+    <mat-card-title>Historia nastrojów</mat-card-title>
+    <mat-card-subtitle>Dynamika z ostatnich dni</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <canvas #moodChart class="mood-chart"></canvas>
+
+    <div class="mood-entries-list" *ngIf="entries.length > 0">
+      <div
+        class="entry-item"
+        *ngFor="let entry of entries.slice().reverse().slice(0, 5)"
+      >
+        <div class="entry-date">
+          {{ formatDate(entry.date) }}
+        </div>
+        <div class="entry-mood">
+          <span
+            class="mood-indicator"
+            [style.background-color]="getMoodColor(entry.mood)"
+          ></span>
+          {{ getMoodLabel(entry.mood) }}
+        </div>
+        <div class="entry-note" *ngIf="entry.note">
+          {{ entry.note }}
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,336 @@
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.welcome-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 8px 0;
+}
+
+.welcome-section p {
+  color: #718096;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.overview-section {
+  margin-bottom: 40px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.habits-card::before {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+.mood-card::before {
+  background: linear-gradient(90deg, #f093fb, #f5576c);
+}
+.streak-card::before {
+  background: linear-gradient(90deg, #ffecd2, #fcb69f);
+}
+.wellness-card::before {
+  background: linear-gradient(90deg, #a8edea, #fed6e3);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+.stat-header mat-icon {
+  color: #718096;
+}
+
+.main-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.stat-total,
+.stat-unit {
+  font-size: 1.2rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.stat-subtitle {
+  color: #718096;
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.5s ease;
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.trend-indicator.improving {
+  color: #38a169;
+}
+
+.trend-indicator.declining {
+  color: #e53e3e;
+}
+
+.trend-indicator.stable {
+  color: #718096;
+}
+
+.streak-visual {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.streak-day {
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+}
+
+.streak-day.completed {
+  opacity: 1;
+}
+
+.wellness-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.wellness-breakdown small {
+  color: #718096;
+}
+
+.view-more-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  color: #4299e1;
+}
+
+.activity-section {
+  margin-bottom: 40px;
+}
+
+.activity-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 20px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+}
+
+.activity-card {
+  height: fit-content;
+}
+
+.habits-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.habit-item:hover {
+  background-color: #f7fafc;
+}
+
+.habit-item.completed {
+  background-color: #f0fff4;
+}
+
+.habit-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.status-icon {
+  color: #a0aec0;
+}
+
+.habit-item.completed .status-icon {
+  color: #38a169;
+}
+
+.mood-trend {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mood-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.day-label {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.mood-indicator {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.mood-value {
+  font-size: 0.75rem;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.motivation-section {
+  margin-bottom: 40px;
+}
+
+.motivation-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.motivation-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.motivation-icon {
+  font-size: 3rem;
+}
+
+.motivation-text h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.motivation-text p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-section h1 {
+    font-size: 2rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .motivation-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}

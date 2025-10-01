@@ -1,0 +1,419 @@
+<div class="settings-container">
+  <header class="settings-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>settings</mat-icon>
+      </div>
+      <div class="header-text">
+        <h1>Ustawienia</h1>
+        <p>Spersonalizuj swoją aplikację WorkWell</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Appearance Settings -->
+  <section class="settings-section">
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <div mat-card-avatar class="card-avatar appearance">
+          <mat-icon>palette</mat-icon>
+        </div>
+        <mat-card-title>Wygląd</mat-card-title>
+        <mat-card-subtitle>Ustawienia motywu i interfejsu</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="setting-group">
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">
+                <mat-icon class="setting-icon">{{
+                  isDark() ? "dark_mode" : "light_mode"
+                }}</mat-icon>
+                <h4>Ciemny motyw</h4>
+              </div>
+              <p>Przełącz między jasnym a ciemnym motywem</p>
+            </div>
+            <mat-slide-toggle
+              [checked]="isDark()"
+              (toggleChange)="toggleTheme()"
+              color="primary"
+              class="theme-toggle"
+            >
+            </mat-slide-toggle>
+          </div>
+
+          <mat-divider class="setting-divider"></mat-divider>
+
+          <div class="theme-preview">
+            <h5>Podgląd motywu:</h5>
+            <div class="preview-cards">
+              <div class="preview-card" [class.active]="!isDark()">
+                <div class="preview-header light"></div>
+                <div class="preview-content light">
+                  <div class="preview-line light"></div>
+                  <div class="preview-line light short"></div>
+                </div>
+                <span class="preview-label">Jasny</span>
+              </div>
+
+              <div class="preview-card" [class.active]="isDark()">
+                <div class="preview-header dark"></div>
+                <div class="preview-content dark">
+                  <div class="preview-line dark"></div>
+                  <div class="preview-line dark short"></div>
+                </div>
+                <span class="preview-label">Ciemny</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Storage Management -->
+  <section class="settings-section">
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <div mat-card-avatar class="card-avatar storage">
+          <mat-icon>storage</mat-icon>
+        </div>
+        <mat-card-title>Przechowywanie danych</mat-card-title>
+        <mat-card-subtitle
+          >Informacje o wykorzystaniu pamięci lokalnej</mat-card-subtitle
+        >
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="storage-info">
+          <div class="storage-stats">
+            <div class="storage-item">
+              <span class="storage-label">Wykorzystano:</span>
+              <span class="storage-value">{{ getStorageInfo().used }} KB</span>
+            </div>
+            <div class="storage-item">
+              <span class="storage-label">Dostępne:</span>
+              <span class="storage-value"
+                >{{ getStorageInfo().available }} KB</span
+              >
+            </div>
+          </div>
+
+          <div class="storage-progress">
+            <mat-progress-bar
+              mode="determinate"
+              [value]="getStorageInfo().percentage"
+              color="primary"
+            >
+            </mat-progress-bar>
+            <span class="progress-text"
+              >{{ getStorageInfo().percentage.toFixed(1) }}% zapełnione</span
+            >
+          </div>
+        </div>
+
+        <mat-divider class="setting-divider"></mat-divider>
+
+        <div class="data-breakdown">
+          <h5>Podział danych:</h5>
+          <div class="data-items">
+            <div class="data-item">
+              <mat-icon color="primary">assignment</mat-icon>
+              <span class="data-label">Nawyki</span>
+              <span class="data-count">{{ getHabitsCount() }} wpisów</span>
+            </div>
+            <div class="data-item">
+              <mat-icon color="accent">sentiment_satisfied</mat-icon>
+              <span class="data-label">Nastrój</span>
+              <span class="data-count">{{ getMoodEntriesCount() }} wpisów</span>
+            </div>
+            <div class="data-item">
+              <mat-icon color="warn">note</mat-icon>
+              <span class="data-label">Notatki</span>
+              <span class="data-count">{{ getMoodNotesCount() }} znaków</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Data Management -->
+  <section class="settings-section">
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <div mat-card-avatar class="card-avatar data">
+          <mat-icon>import_export</mat-icon>
+        </div>
+        <mat-card-title>Zarządzanie danymi</mat-card-title>
+        <mat-card-subtitle
+          >Eksport, import i czyszczenie danych</mat-card-subtitle
+        >
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="data-actions">
+          <div class="action-group">
+            <h5>Kopia zapasowa:</h5>
+            <div class="action-buttons">
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="exportData()"
+                class="action-btn"
+              >
+                <mat-icon>download</mat-icon>
+                Eksportuj dane
+              </button>
+
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="importData()"
+                class="action-btn"
+              >
+                <mat-icon>upload</mat-icon>
+                Importuj dane
+              </button>
+            </div>
+            <p class="action-description">
+              Utwórz kopię zapasową swoich danych lub przywróć je z pliku.
+            </p>
+          </div>
+
+          <mat-divider class="setting-divider"></mat-divider>
+
+          <div class="action-group danger-group">
+            <h5>Czyszczenie danych:</h5>
+            <div class="action-buttons">
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="clearHabitsData()"
+                class="action-btn"
+              >
+                <mat-icon>clear_all</mat-icon>
+                Wyczyść nawyki
+              </button>
+
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="clearMoodData()"
+                class="action-btn"
+              >
+                <mat-icon>sentiment_neutral</mat-icon>
+                Wyczyść nastrój
+              </button>
+
+              <button
+                mat-raised-button
+                color="warn"
+                (click)="clearAllData()"
+                class="action-btn danger"
+              >
+                <mat-icon>delete_forever</mat-icon>
+                Wyczyść wszystko
+              </button>
+            </div>
+            <p class="action-description warn">
+              ⚠️ Uwaga: te działania są nieodwracalne. Zaleca się utworzenie
+              kopii zapasowej przed czyszczeniem.
+            </p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Notifications Settings -->
+  <section class="settings-section">
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <div mat-card-avatar class="card-avatar notifications">
+          <mat-icon>notifications</mat-icon>
+        </div>
+        <mat-card-title>Powiadomienia</mat-card-title>
+        <mat-card-subtitle>Konfiguracja systemu powiadomień</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="setting-group">
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">
+                <mat-icon class="setting-icon">notifications_active</mat-icon>
+                <h4>Powiadomienia o nawykach</h4>
+              </div>
+              <p>Przypomnienia o wykonywaniu codziennych nawyków</p>
+            </div>
+            <mat-slide-toggle
+              [checked]="notificationsEnabled"
+              (toggleChange)="toggleNotifications()"
+              color="primary"
+            >
+            </mat-slide-toggle>
+          </div>
+
+          <mat-divider class="setting-divider"></mat-divider>
+
+          <div class="notification-test">
+            <button
+              mat-stroked-button
+              color="primary"
+              (click)="testNotification()"
+            >
+              <mat-icon>notification_important</mat-icon>
+              Powiadomienie testowe
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- App Information -->
+  <section class="settings-section">
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <div mat-card-avatar class="card-avatar info">
+          <mat-icon>info</mat-icon>
+        </div>
+        <mat-card-title>O aplikacji</mat-card-title>
+        <mat-card-subtitle>Informacje o WorkWell</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="app-info">
+          <div class="info-grid">
+            <div class="info-item">
+              <mat-icon class="info-icon">apps</mat-icon>
+              <div class="info-content">
+                <strong>Nazwa:</strong>
+                <span>WorkWell</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <mat-icon class="info-icon">tag</mat-icon>
+              <div class="info-content">
+                <strong>Wersja:</strong>
+                <span>1.0.0</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <mat-icon class="info-icon">date_range</mat-icon>
+              <div class="info-content">
+                <strong>Data utworzenia:</strong>
+                <span>{{ getCurrentDate() }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <mat-icon class="info-icon">code</mat-icon>
+              <div class="info-content">
+                <strong>Wersja Angular:</strong>
+                <span>17.0+</span>
+              </div>
+            </div>
+          </div>
+
+          <mat-divider class="info-divider"></mat-divider>
+
+          <div class="app-description">
+            <h5>Opis:</h5>
+            <p>
+              WorkWell to nowoczesna aplikacja internetowa do monitorowania
+              zdrowia psychicznego i dobrostanu w miejscu pracy. Aplikacja
+              pomaga w kształtowaniu dobrych nawyków, śledzeniu stanu
+              emocjonalnego i analizowaniu postępów.
+            </p>
+          </div>
+
+          <div class="tech-stack">
+            <h5>Stos technologiczny:</h5>
+            <mat-chip-set class="tech-chips">
+              <mat-chip class="tech-chip primary">Angular 17+</mat-chip>
+              <mat-chip class="tech-chip">TypeScript</mat-chip>
+              <mat-chip class="tech-chip">Angular Material</mat-chip>
+              <mat-chip class="tech-chip">Chart.js</mat-chip>
+              <mat-chip class="tech-chip">Signals API</mat-chip>
+              <mat-chip class="tech-chip">Standalone Components</mat-chip>
+              <mat-chip class="tech-chip">Lazy Loading</mat-chip>
+              <mat-chip class="tech-chip">PWA Ready</mat-chip>
+            </mat-chip-set>
+          </div>
+
+          <div class="features-list">
+            <h5>Główne funkcje:</h5>
+            <div class="features-grid">
+              <div class="feature-item">
+                <mat-icon color="primary">dashboard</mat-icon>
+                <span>Interaktywny panel zarządzania</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">assignment</mat-icon>
+                <span>Śledzenie dobrych nawyków</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">sentiment_satisfied</mat-icon>
+                <span>Monitorowanie nastroju</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">analytics</mat-icon>
+                <span>Analityka i statystyki</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">palette</mat-icon>
+                <span>Obsługa ciemnego motywu</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">devices</mat-icon>
+                <span>Responsywny design</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">cloud_off</mat-icon>
+                <span>Praca offline</span>
+              </div>
+              <div class="feature-item">
+                <mat-icon color="primary">security</mat-icon>
+                <span>Prywatność danych</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-stats">
+            <h5>Statystyki aplikacji:</h5>
+            <div class="stats-grid">
+              <div class="stat-card mini">
+                <span class="stat-number">{{ getTotalInteractions() }}</span>
+                <span class="stat-label">Interakcji</span>
+              </div>
+              <div class="stat-card mini">
+                <span class="stat-number">{{ getDaysUsed() }}</span>
+                <span class="stat-label">Dni użytkowania</span>
+              </div>
+              <div class="stat-card mini">
+                <span class="stat-number">{{ getDataEntries() }}</span>
+                <span class="stat-label">Wpisów danych</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="center-actions">
+        <button mat-button color="primary" (click)="showAppDetails()">
+          <mat-icon>info_outline</mat-icon>
+          Więcej informacji
+        </button>
+        <button mat-button color="primary" (click)="checkForUpdates()">
+          <mat-icon>system_update</mat-icon>
+          Sprawdź aktualizacje
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </section>
+</div>

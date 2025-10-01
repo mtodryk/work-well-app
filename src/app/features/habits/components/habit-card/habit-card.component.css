@@ -1,0 +1,83 @@
+.habit-card {
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--habit-color);
+  position: relative;
+}
+
+.habit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.habit-card.completed {
+  opacity: 0.8;
+  background-color: #f0fdf4;
+}
+
+.habit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.habit-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 0.875rem;
+}
+
+.streak {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+.category {
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.progress-section {
+  margin: 16px 0;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.complete-checkbox {
+  margin-left: 8px;
+}
+
+mat-card-actions {
+  padding: 8px 16px;
+}

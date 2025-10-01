@@ -1,0 +1,79 @@
+@use "@angular/material" as mat;
+
+$light-primary: mat.define-palette(mat.$deep-purple-palette);
+$light-accent: mat.define-palette(mat.$amber-palette);
+$light-warn: mat.define-palette(mat.$red-palette);
+
+$dark-primary: mat.define-palette(mat.$deep-purple-palette, 300);
+$dark-accent: mat.define-palette(mat.$amber-palette, 300);
+$dark-warn: mat.define-palette(mat.$red-palette, 400);
+
+$light-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $light-primary,
+      accent: $light-accent,
+      warn: $light-warn,
+    ),
+    typography: mat.define-typography-config(),
+    density: 0,
+  )
+);
+
+$dark-theme: mat.define-dark-theme(
+  (
+    color: (
+      primary: $dark-primary,
+      accent: $dark-accent,
+      warn: $dark-warn,
+    ),
+    typography: mat.define-typography-config(),
+    density: 0,
+  )
+);
+
+@include mat.all-component-themes($light-theme);
+
+.dark-theme {
+  @include mat.all-component-colors($dark-theme);
+
+  background-color: #1a202c;
+  color: #f8fafc;
+
+  .mat-mdc-card {
+    background-color: #2d3748;
+  }
+
+  .mat-mdc-card-header-text {
+    color: #ffffff !important;
+  }
+  .mat-mdc-card-header {
+    color: #ffffff !important;
+  }
+  .mat-card-header {
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-card-title {
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-card-subtitle {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  h1 {
+    color: #ffffff !important;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  div {
+    color: inherit;
+  }
+}
