@@ -72,6 +72,7 @@ export class MoodComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    console.log('MoodComponent destroyed');
     this.destroy$.next();
     this.destroy$.complete();
   }

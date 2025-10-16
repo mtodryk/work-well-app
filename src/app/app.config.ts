@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
     // Router with optimizations
     provideRouter(
       routes,
-      withEnabledBlockingInitialNavigation(),
+      // withEnabledBlockingInitialNavigation(), //FIXED
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',

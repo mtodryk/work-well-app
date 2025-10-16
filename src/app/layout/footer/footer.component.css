@@ -1,12 +1,8 @@
 .app-footer {
-  background: #f8fafc;
+  background: var(--color-bg);
+  color: var(--color-text);
   margin-top: auto;
   transition: background-color 0.3s ease;
-}
-
-:host-context(.dark-theme) .app-footer {
-  background: #2d3748;
-  color: #e2e8f0;
 }
 
 .footer-content {
@@ -23,10 +19,6 @@
   font-weight: 600;
   margin-bottom: 16px;
   color: #2d3748;
-}
-
-:host-context(.dark-theme) .footer-section h4 {
-  color: #f7fafc;
 }
 
 .footer-brand {
@@ -46,11 +38,6 @@
   margin: 0;
 }
 
-:host-context(.dark-theme) .footer-description,
-:host-context(.dark-theme) .footer-text {
-  color: #a0aec0;
-}
-
 .footer-links {
   list-style: none;
   padding: 0;
@@ -63,18 +50,9 @@
   font-size: 0.9rem;
 }
 
-:host-context(.dark-theme) .footer-links li {
-  color: #a0aec0;
-}
-
 .footer-bottom {
   border-top: 1px solid #e2e8f0;
   background: #f1f5f9;
-}
-
-:host-context(.dark-theme) .footer-bottom {
-  border-top-color: #4a5568;
-  background: #1a202c;
 }
 
 .footer-bottom-content {
@@ -91,10 +69,6 @@
 .footer-bottom-content span {
   color: #718096;
   font-size: 0.9rem;
-}
-
-:host-context(.dark-theme) .footer-bottom-content span {
-  color: #a0aec0;
 }
 
 .footer-version {

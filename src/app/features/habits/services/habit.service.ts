@@ -16,32 +16,32 @@ export class HabitService {
   private readonly storageService = inject(StorageService);
 
   loadHabits(): Observable<Habit[]> {
+    console.log('HabitService: loadHabits started');
     habitActions.setLoading(true);
 
     return new Observable((observer) => {
-      const timeoutId = setTimeout(() => {
-        try {
-          const savedHabits = this.storageService.get<Habit[]>(
-            this.HABITS_STORAGE_KEY
-          );
-          const habits = savedHabits || this.getDefaultHabits();
+      try {
+        console.log('HabitService: getting habits from storage');
+        const savedHabits = this.storageService.get<Habit[]>(
+          this.HABITS_STORAGE_KEY
+        );
+        console.log('HabitService: savedHabits', savedHabits);
 
-          habitActions.setHabits(habits);
-          observer.next(habits);
-          observer.complete();
-        } catch (error) {
-          const errorMessage = 'Failed to load habits';
-          habitActions.setError(errorMessage);
-          observer.error(error);
-        } finally {
-          habitActions.setLoading(false);
-        }
-      }, 500);
+        const habits = savedHabits || this.getDefaultHabits();
+        console.log('HabitService: habits to set', habits);
 
-      // Cleanup function
-      return () => {
-        clearTimeout(timeoutId);
-      };
+        habitActions.setHabits(habits);
+        habitActions.setLoading(false);
+
+        observer.next(habits);
+        observer.complete();
+      } catch (error) {
+        const errorMessage = 'Failed to load habits';
+        console.error('HabitService: error', error);
+        habitActions.setError(errorMessage);
+        habitActions.setLoading(false);
+        observer.error(error);
+      }
     });
   }
 

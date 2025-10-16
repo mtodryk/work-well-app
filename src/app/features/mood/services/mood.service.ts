@@ -13,41 +13,37 @@ export class MoodService {
   private readonly storageService = inject(StorageService);
 
   loadEntries(): Observable<MoodEntry[]> {
+    console.log('MoodService: loadEntries started');
     moodActions.setLoading(true);
 
     return new Observable((observer) => {
-      const timeoutId = setTimeout(() => {
-        try {
-          const savedEntries = this.storageService.get<MoodEntry[]>(
-            this.MOOD_STORAGE_KEY
-          );
-          const entries = savedEntries || this.getDefaultEntries();
+      try {
+        const savedEntries = this.storageService.get<MoodEntry[]>(
+          this.MOOD_STORAGE_KEY
+        );
+        const entries = savedEntries || this.getDefaultEntries();
 
-          const today = new Date();
-          const todayEntry = entries.find(
-            (entry) =>
-              new Date(entry.date).toDateString() === today.toDateString()
-          );
+        const today = new Date();
+        const todayEntry = entries.find(
+          (entry) =>
+            new Date(entry.date).toDateString() === today.toDateString()
+        );
 
-          moodActions.setEntries(entries);
-          if (todayEntry) {
-            moodActions.setTodayEntry(todayEntry);
-          }
-
-          observer.next(entries);
-          observer.complete();
-        } catch (error) {
-          const errorMessage = 'Failed to load mood entries';
-          moodActions.setError(errorMessage);
-          observer.error(error);
-        } finally {
-          moodActions.setLoading(false);
+        moodActions.setEntries(entries);
+        if (todayEntry) {
+          moodActions.setTodayEntry(todayEntry);
         }
-      }, 300);
 
-      return () => {
-        clearTimeout(timeoutId);
-      };
+        moodActions.setLoading(false);
+        observer.next(entries);
+        observer.complete();
+      } catch (error) {
+        const errorMessage = 'Failed to load mood entries';
+        console.error('MoodService: error', error);
+        moodActions.setError(errorMessage);
+        moodActions.setLoading(false);
+        observer.error(error);
+      }
     });
   }
 

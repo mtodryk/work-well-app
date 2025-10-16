@@ -4,7 +4,8 @@ import { RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Subject, takeUntil, forkJoin } from 'rxjs';
+import { Subject, takeUntil, forkJoin, Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { habits, habitStats } from '../habits/store/habit.signals';
 import { moodStats, recentEntries } from '../mood/store/mood.signals';
 import { HabitService } from '../habits/services/habit.service';
@@ -36,10 +37,28 @@ export class DashboardComponent implements OnInit {
   readonly recentMoodEntries = recentEntries;
 
   readonly wellnessScore = computed(() => {
-    const habitScore = this.habitStats().completionRate;
-    const moodScore = this.moodStats().averageMood * 20;
-    return Math.round((habitScore + moodScore) / 2);
+    const habitScore = this.habitStats()?.completionRate ?? 0;
+    const moodScore = (this.moodStats()?.averageMood ?? 0) * 20;
+    const score = Math.round((habitScore + moodScore) / 2);
+    console.log('Wellness score computed:', score, { habitScore, moodScore });
+    return score;
   });
+
+  readonly streakDays = computed(() => {
+    const days = [];
+    const currentStreak = this.habitStats()?.currentStreak ?? 0;
+
+    for (let i = 0; i < 7; i++) {
+      days.push({
+        completed: i < currentStreak,
+      });
+    }
+    return days;
+  });
+
+  readonly topHabits = computed(() => this.habits().slice(0, 5));
+
+  readonly recentMoods = computed(() => this.recentMoodEntries().slice(0, 7));
 
   ngOnInit(): void {
     this.loadDashboardData();
@@ -65,19 +84,19 @@ export class DashboardComponent implements OnInit {
   }
 
   getCompletedHabitsToday(): number {
-    return this.habitStats().completedToday;
+    return this.habitStats()?.completedToday ?? 0;
   }
 
   getTotalHabits(): number {
-    return this.habitStats().totalHabits;
+    return this.habitStats()?.totalHabits ?? 0;
   }
 
   getTopHabits() {
-    return this.habits().slice(0, 5);
+    return this.topHabits();
   }
 
   getRecentMoodEntries() {
-    return this.recentMoodEntries().slice(0, 7);
+    return this.recentMoods();
   }
 
   formatMoodDate(date: Date): string {
@@ -108,11 +127,11 @@ export class DashboardComponent implements OnInit {
   }
 
   getMoodTrendClass(): string {
-    return this.moodStats().moodTrend;
+    return this.moodStats()?.moodTrend ?? 'stable';
   }
 
   getMoodTrendIcon(): string {
-    const trend = this.moodStats().moodTrend;
+    const trend = this.moodStats()?.moodTrend ?? 'stable';
     switch (trend) {
       case 'improving':
         return 'trending_up';
@@ -124,7 +143,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getMoodTrendLabel(): string {
-    const trend = this.moodStats().moodTrend;
+    const trend = this.moodStats()?.moodTrend ?? 'stable';
     switch (trend) {
       case 'improving':
         return 'Poprawia się';
@@ -136,15 +155,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getStreakDays() {
-    const days = [];
-    const currentStreak = this.habitStats().currentStreak;
-
-    for (let i = 0; i < 7; i++) {
-      days.push({
-        completed: i < currentStreak,
-      });
-    }
-    return days;
+    return this.streakDays();
   }
 
   getWellnessScore(): number {
@@ -161,8 +172,8 @@ export class DashboardComponent implements OnInit {
   }
 
   getMotivationalSubtitle(): string {
-    const completedToday = this.habitStats().completedToday;
-    const totalHabits = this.habitStats().totalHabits;
+    const completedToday = this.habitStats()?.completedToday ?? 0;
+    const totalHabits = this.habitStats()?.totalHabits ?? 0;
 
     if (completedToday === totalHabits && totalHabits > 0) {
       return 'Wszystkie nawyki wykonane na dziś! Brawo Ty!';
